@@ -23,3 +23,9 @@ Installs "Auf A6 zuschneiden" into `~/Library/Services`. Right-click PDFs in Fin
     ./etikette.py --selftest
 
 Runs synthetic cases (raster, vector, extra text, blank page) and the redacted samples in `tests/`.
+
+## GNOME Files (Nautilus)
+
+    ./install-nautilus-script.sh
+
+Installs "Auf A6 zuschneiden" into `~/.local/share/nautilus/scripts`. Right-click PDFs in Files > Scripts. Errors show as a desktop notification (`notify-send`). Like the Finder action, it calls this checkout's `etikette.py` by absolute path. Set `SCRIPTS_DIR` to install elsewhere.
