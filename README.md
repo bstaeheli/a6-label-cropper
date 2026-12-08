@@ -20,17 +20,19 @@ The only requirement is [uv](https://docs.astral.sh/uv/); Python dependencies ar
 
 The installer writes the workflow to `~/Library/Services` (override with `SERVICES_DIR`) and enables it for the context menu.
 
-### Linux (GNOME Files / Nautilus)
+### Linux (GNOME Files / KDE Dolphin)
 
 1. Install uv: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 2. Clone this repository and run:
 
        ./install-linux.sh
 
-3. Restart Files: `nautilus -q`
-4. Right-click PDFs in Files > Scripts > "Crop label to A6".
+3. Restart the file manager: `nautilus -q` (GNOME) or close all Dolphin windows (KDE)
+4. Right-click PDFs:
+   - GNOME Files: Scripts > "Crop label to A6"
+   - KDE Dolphin: "Crop label to A6"
 
-The installer writes the script to `~/.local/share/nautilus/scripts` (override with `SCRIPTS_DIR`). Errors show as a desktop notification (`notify-send`).
+The installer writes a wrapper to `~/.local/share/a6-label-cropper/run`, links it as a Nautilus script and adds a Dolphin service menu (`~/.local/share/kio/servicemenus`). Override the base with `XDG_DATA_HOME`. Errors show as a desktop notification (`notify-send`).
 
 ## Usage
 
