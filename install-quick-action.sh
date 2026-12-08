@@ -15,6 +15,10 @@ cat > "$W/Info.plist" <<PLIST
 	<key>NSServices</key>
 	<array>
 		<dict>
+			<key>NSBackgroundColorName</key>
+			<string>background</string>
+			<key>NSIconName</key>
+			<string>NSActionTemplate</string>
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
@@ -22,11 +26,6 @@ cat > "$W/Info.plist" <<PLIST
 			</dict>
 			<key>NSMessage</key>
 			<string>runWorkflowAsService</string>
-			<key>NSRequiredContext</key>
-			<dict>
-				<key>NSApplicationIdentifier</key>
-				<string>com.apple.finder</string>
-			</dict>
 			<key>NSSendFileTypes</key>
 			<array>
 				<string>com.adobe.pdf</string>
@@ -170,13 +169,9 @@ cat > "$W/document.wflow" <<WFLOW
 		<key>outputTypeIdentifier</key>
 		<string>com.apple.Automator.nothing</string>
 		<key>presentationMode</key>
-		<integer>11</integer>
+		<integer>15</integer>
 		<key>processesInput</key>
 		<false/>
-		<key>serviceApplicationBundleID</key>
-		<string>com.apple.finder</string>
-		<key>serviceApplicationPath</key>
-		<string>/System/Library/CoreServices/Finder.app</string>
 		<key>serviceInputTypeIdentifier</key>
 		<string>com.apple.Automator.fileSystemObject.PDF</string>
 		<key>serviceOutputTypeIdentifier</key>
@@ -194,4 +189,9 @@ cat > "$W/document.wflow" <<WFLOW
 </plist>
 WFLOW
 
+# New services start disabled; enable it for the context menu, Finder preview and Services menu.
+defaults write pbs NSServicesStatus -dict-add '"(null) - Auf A6 zuschneiden - runWorkflowAsService"' \
+  '{presentation_modes = {ContextMenu = 1; FinderPreview = 1; ServicesMenu = 1; TouchBar = 0;};}'
+# Refresh the services registry so Finder picks up the change.
+/System/Library/CoreServices/pbs -flush || true
 echo "Installed: $W/.."
