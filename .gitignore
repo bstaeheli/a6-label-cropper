@@ -1,0 +1,3 @@
+*.pdf
+!tests/*.pdf
+.DS_Store
