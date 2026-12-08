@@ -154,7 +154,7 @@ def main(args):
     if args == ["--selftest"]:
         return selftest()
     if not args:
-        sys.exit("usage: etikette.py file.pdf [more.pdf ...] | --selftest")
+        sys.exit("usage: a6-label-cropper.py file.pdf [more.pdf ...] | --selftest")
     for f in args:
         if f.endswith("_A6.pdf"):
             continue

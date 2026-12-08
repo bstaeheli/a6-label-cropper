@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs the Finder Quick Action "Auf A6 zuschneiden" (PDF files -> etikette.py).
+# Installs the Finder Quick Action "Auf A6 zuschneiden" (PDF files -> a6-label-cropper.py).
 # Target dir defaults to ~/Library/Services; override with SERVICES_DIR for testing.
 set -euo pipefail
 
@@ -38,7 +38,7 @@ PLIST
 
 # Script run by Automator; paths are passed as arguments. Automator's PATH lacks uv.
 SCRIPT="export PATH=/opt/homebrew/bin:/usr/local/bin:\$PATH
-\"$HERE/etikette.py\" \"\$@\""
+\"$HERE/a6-label-cropper.py\" \"\$@\""
 # XML-escape the script
 SCRIPT="${SCRIPT//&/&amp;}"; SCRIPT="${SCRIPT//</&lt;}"; SCRIPT="${SCRIPT//>/&gt;}"
 

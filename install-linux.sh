@@ -13,7 +13,7 @@ T="$DIR/Auf A6 zuschneiden"
 cat > "$T" <<EOF
 #!/bin/sh
 export PATH="\$HOME/.local/bin:\$HOME/.cargo/bin:/usr/local/bin:\$PATH"
-out=\$("$HERE/etikette.py" "\$@" 2>&1) || notify-send "Auf A6 zuschneiden" "\$out" 2>/dev/null || true
+out=\$("$HERE/a6-label-cropper.py" "\$@" 2>&1) || notify-send "Auf A6 zuschneiden" "\$out" 2>/dev/null || true
 EOF
 chmod +x "$T"
 echo "Installed: $T"
