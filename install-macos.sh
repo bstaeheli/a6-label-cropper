@@ -1,10 +1,10 @@
 #!/bin/bash
-# Installs the Finder Quick Action "Auf A6 zuschneiden" (PDF files -> a6-label-cropper.py).
+# Installs the Finder Quick Action "Crop label to A6" (PDF files -> a6-label-cropper.py).
 # Target dir defaults to ~/Library/Services; override with SERVICES_DIR for testing.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-W="${SERVICES_DIR:-$HOME/Library/Services}/Auf A6 zuschneiden.workflow/Contents"
+W="${SERVICES_DIR:-$HOME/Library/Services}/Crop label to A6.workflow/Contents"
 mkdir -p "$W"
 
 cat > "$W/Info.plist" <<PLIST
@@ -22,7 +22,7 @@ cat > "$W/Info.plist" <<PLIST
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Auf A6 zuschneiden</string>
+				<string>Crop label to A6</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>runWorkflowAsService</string>
@@ -190,7 +190,7 @@ cat > "$W/document.wflow" <<WFLOW
 WFLOW
 
 # New services start disabled; enable it for the context menu, Finder preview and Services menu.
-defaults write pbs NSServicesStatus -dict-add '"(null) - Auf A6 zuschneiden - runWorkflowAsService"' \
+defaults write pbs NSServicesStatus -dict-add '"(null) - Crop label to A6 - runWorkflowAsService"' \
   '{presentation_modes = {ContextMenu = 1; FinderPreview = 1; ServicesMenu = 1; TouchBar = 0;};}'
 # Refresh the services registry so Finder picks up the change.
 /System/Library/CoreServices/pbs -flush || true

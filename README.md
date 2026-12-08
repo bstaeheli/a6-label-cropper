@@ -16,7 +16,7 @@ The only requirement is [uv](https://docs.astral.sh/uv/); Python dependencies ar
        ./install-macos.sh
 
 3. Restart Finder: `killall Finder`
-4. Right-click PDFs in Finder > Quick Actions > "Auf A6 zuschneiden".
+4. Right-click PDFs in Finder > Quick Actions > "Crop label to A6".
 
 The installer writes the workflow to `~/Library/Services` (override with `SERVICES_DIR`) and enables it for the context menu.
 
@@ -28,7 +28,7 @@ The installer writes the workflow to `~/Library/Services` (override with `SERVIC
        ./install-linux.sh
 
 3. Restart Files: `nautilus -q`
-4. Right-click PDFs in Files > Scripts > "Auf A6 zuschneiden".
+4. Right-click PDFs in Files > Scripts > "Crop label to A6".
 
 The installer writes the script to `~/.local/share/nautilus/scripts` (override with `SCRIPTS_DIR`). Errors show as a desktop notification (`notify-send`).
 
